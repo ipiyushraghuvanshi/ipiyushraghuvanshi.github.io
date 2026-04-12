@@ -1,120 +1,284 @@
-import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
-import { Button } from "@/components/ui/button";
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Piyush Raghuvanshi</title>
 
-export default function Portfolio() {
-  const [text, setText] = useState("");
-  const fullText = "I design & scale enterprise mobility systems";
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
 
-  // Typewriter effect
-  useEffect(() => {
-    let i = 0;
-    const interval = setInterval(() => {
-      setText(fullText.slice(0, i));
-      i++;
-      if (i > fullText.length) clearInterval(interval);
-    }, 60);
-    return () => clearInterval(interval);
-  }, []);
+<style>
 
-  return (
-    <div className="relative min-h-screen bg-slate-950 text-white overflow-hidden">
-
-      {/* 🌌 PARTICLES BACKGROUND */}
-      <div className="absolute inset-0 -z-10">
-        <div className="w-full h-full bg-[radial-gradient(circle_at_20%_20%,rgba(56,189,248,0.15),transparent_40%),radial-gradient(circle_at_80%_80%,rgba(59,130,246,0.1),transparent_40%)]" />
-      </div>
-
-      {/* HERO */}
-      <div className="flex flex-col items-center justify-center h-screen text-center px-6">
-        <motion.img
-          src="/profile.jpg"
-          className="w-40 h-40 rounded-full border-4 border-sky-400 shadow-lg mb-6"
-          initial={{ scale: 0 }}
-          animate={{ scale: 1 }}
-          transition={{ duration: 0.5 }}
-        />
-
-        <h1 className="text-4xl md:text-6xl font-bold">
-          {text}
-          <span className="text-sky-400">|</span>
-        </h1>
-
-        <p className="mt-4 text-lg opacity-80">
-          Senior Product Specialist | UEM | MDM | SaaS
-        </p>
-
-        <div className="mt-6 flex gap-4">
-          <Button className="bg-sky-400 text-black">Contact</Button>
-          <Button variant="outline">GitHub</Button>
-        </div>
-      </div>
-
-      {/* 🧠 PRE-SALES SECTION */}
-      <section className="px-6 py-20 max-w-5xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="bg-white/10 backdrop-blur-lg p-8 rounded-2xl shadow-xl"
-        >
-          <h2 className="text-2xl font-semibold mb-4">Pre-Sales Engineering Impact</h2>
-          <p className="opacity-80">
-            I bridge the gap between enterprise customers and product engineering — translating complex mobility challenges into scalable UEM architectures.
-          </p>
-
-          <ul className="mt-4 space-y-2 opacity-70">
-            <li>• Designed multi-server UEM deployments for government & enterprise clients</li>
-            <li>• Led POCs, UAT, and solution demos across APAC & Middle East</li>
-            <li>• Automated device provisioning reducing deployment time by 40%</li>
-            <li>• Integrated APIs, identity providers, and security layers (ZTNA)</li>
-          </ul>
-        </motion.div>
-      </section>
-
-      {/* 🛰️ TERMINAL SECTION */}
-      <section className="px-6 py-20 max-w-5xl mx-auto">
-        <h2 className="text-2xl font-semibold mb-6">Live Deployment Terminal</h2>
-
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          className="bg-black rounded-2xl p-6 font-mono text-sm shadow-lg"
-        >
-          <p className="text-green-400">$ initializing deployment...</p>
-          <p>$ configuring Android Enterprise...</p>
-          <p>$ applying device policies...</p>
-          <p>$ enrolling 1000+ devices...</p>
-          <p className="text-sky-400">✔ deployment successful</p>
-        </motion.div>
-      </section>
-
-      {/* OPEN SOURCE */}
-      <section className="px-6 py-20 max-w-5xl mx-auto">
-        <h2 className="text-2xl font-semibold mb-6">Open Source</h2>
-        <div className="grid md:grid-cols-2 gap-6">
-          {["MDM Automation Scripts", "Linux Device Hardening", "Android Enterprise Tools"].map((item, i) => (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: i * 0.2 }}
-              className="bg-white/10 backdrop-blur-lg p-6 rounded-2xl"
-            >
-              <h3 className="text-lg font-semibold">{item}</h3>
-              <p className="opacity-70 mt-2">
-                Open-source contributions focused on enterprise mobility and automation.
-              </p>
-            </motion.div>
-          ))}
-        </div>
-      </section>
-
-      {/* FOOTER */}
-      <footer className="text-center py-6 opacity-60">
-        © 2026 Piyush Raghuvanshi
-      </footer>
-    </div>
-  );
+/* GLOBAL */
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: #0f172a;
+  color: white;
+  scroll-behavior: smooth;
 }
 
+/* NAVBAR */
+nav {
+  position: fixed;
+  width: 100%;
+  top: 0;
+  background: rgba(15,23,42,0.7);
+  backdrop-filter: blur(10px);
+  padding: 15px 40px;
+  display: flex;
+  justify-content: space-between;
+  z-index: 1000;
+}
+
+nav a {
+  color: white;
+  margin-left: 20px;
+  text-decoration: none;
+}
+
+/* HERO */
+.hero {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 60px;
+}
+
+.hero h1 {
+  font-size: 48px;
+}
+
+.hero span {
+  color: #38bdf8;
+}
+
+.profile-img {
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #38bdf8;
+}
+
+/* BUTTON */
+.btn {
+  background: #38bdf8;
+  padding: 12px 22px;
+  border-radius: 6px;
+  color: black;
+  text-decoration: none;
+}
+
+/* SECTION */
+section {
+  padding: 80px 60px;
+}
+
+/* CARD */
+.card {
+  background: #1e293b;
+  padding: 20px;
+  border-radius: 12px;
+  margin-top: 20px;
+  opacity: 0;
+  transform: translateY(40px);
+  transition: 0.5s;
+}
+
+.card.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* METRICS */
+.metrics {
+  display: flex;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+.metric h2 {
+  font-size: 40px;
+  color: #38bdf8;
+}
+
+/* GRID */
+.grid {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  padding: 20px;
+  opacity: 0.6;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav>
+  <div>Piyush</div>
+  <div>
+    <a href="#about">About</a>
+    <a href="#work">Work</a>
+    <a href="#opensource">Open Source</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div>
+    <h1>I build <span>enterprise mobility solutions</span></h1>
+    <p>Senior Product Specialist | UEM | MDM | SaaS | Automation</p>
+    <a href="#contact" class="btn">Contact Me</a>
+  </div>
+
+  <!-- PROFILE IMAGE -->
+  <img src="profile.jpg" alt="Profile" class="profile-img">
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <h2>About</h2>
+
+  <div class="card">
+    I help enterprises simplify, secure, and scale endpoint ecosystems. With 3+ years at 42Gears, I specialize in Unified Endpoint Management (UEM), SaaS & On-Prem deployments, large-scale migrations, and automation-driven solutions across global markets including India, UAE, APAC, and ANZ.
+  </div>
+
+  <div class="metrics">
+    <div>
+      <h2 class="count" data-target="1000">0</h2>
+      <p>Devices Managed</p>
+    </div>
+
+    <div>
+      <h2 class="count" data-target="7">0</h2>
+      <p>Countries Delivered</p>
+    </div>
+
+    <div>
+      <h2 class="count" data-target="40">0</h2>
+      <p>% Faster Deployments</p>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section id="work">
+  <h2>Experience</h2>
+
+  <div class="card">
+    <h3>Senior Product Specialist - 42Gears</h3>
+    <p>Driving enterprise mobility solutions across global customers.</p>
+    <p><strong>Focus:</strong> UEM, SaaS, Android Enterprise, APIs</p>
+  </div>
+
+  <div class="card">
+    <h3>Product Specialist</h3>
+    <p>Handled large-scale deployments, migrations, and customer onboarding.</p>
+  </div>
+
+</section>
+
+<!-- OPEN SOURCE -->
+<section id="opensource">
+  <h2>Open Source & Community</h2>
+
+  <div class="card">
+    <h3>MDM Automation Scripts</h3>
+    <p>Built and shared automation scripts for Linux, Android, and Windows device management.</p>
+  </div>
+
+  <div class="card">
+    <h3>Enterprise Mobility Contributions</h3>
+    <p>Actively contribute solutions, scripts, and deployment strategies for MDM/UEM challenges across community forums and GitHub.</p>
+  </div>
+
+  <div class="card">
+    <h3>Focus Areas</h3>
+    <p>Android Enterprise • Zero-touch • Linux Hardening • Browser Control • Device Lockdown</p>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <h2>GitHub Projects</h2>
+  <div class="grid" id="repos"></div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <h2>Contact</h2>
+
+  <div class="card">
+    <p>Email: ipiyushraghuvanshi@gmail.com</p>
+    <p>Phone: +91-7987777807</p>
+
+    <a href="https://www.linkedin.com/in/piyushraghuvanshi26/" class="btn">LinkedIn</a>
+  </div>
+</section>
+
+<footer>
+  © 2026 Piyush Raghuvanshi
+</footer>
+
+<script>
+
+/* SCROLL ANIMATION */
+const cards = document.querySelectorAll('.card');
+window.addEventListener('scroll', () => {
+  const trigger = window.innerHeight * 0.85;
+  cards.forEach(card => {
+    if (card.getBoundingClientRect().top < trigger) {
+      card.classList.add('show');
+    }
+  });
+});
+
+/* COUNTER */
+const counters = document.querySelectorAll('.count');
+counters.forEach(counter => {
+  let update = () => {
+    let target = +counter.getAttribute('data-target');
+    let count = +counter.innerText;
+    let inc = target / 50;
+
+    if(count < target){
+      counter.innerText = Math.ceil(count + inc);
+      setTimeout(update,30);
+    } else {
+      counter.innerText = target;
+    }
+  };
+  update();
+});
+
+/* GITHUB API */
+fetch("https://api.github.com/users/piyushraghuvanshi26/repos")
+.then(res => res.json())
+.then(data => {
+  let container = document.getElementById("repos");
+  data.slice(0,6).forEach(repo => {
+    container.innerHTML += `
+      <div class="card">
+        <h3>${repo.name}</h3>
+        <p>${repo.description || "No description"}</p>
+        <a href="${repo.html_url}" target="_blank">View</a>
+      </div>
+    `;
+  });
+});
+
+</script>
+
+</body>
+</html>
