@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Live MDM Simulation</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<style>
+body { margin:0; background:#0f172a; color:white; font-family:Arial; overflow:hidden; }
+canvas { display:block; }
+#panel {
+  position:fixed; right:0; top:0; width:300px; height:100%;
+  background:#020617; padding:15px; overflow:auto; font-size:12px;
+  border-left:1px solid #1e293b;
+}
+.log { margin-bottom:6px; opacity:0.8; }
+.status { font-weight:bold; }
+button { margin-top:10px; padding:6px 10px; }
+</style>
+</head>
+<body>
+
+<canvas id="diagram"></canvas>
+<div id="panel">
+  <h3>📡 MDM Live Logs</h3>
+  <div id="logs"></div>
+  <button onclick="toggleGateway()">Toggle Gateway Failure</button>
+</div>
+
+<script>
+const canvas = document.getElementById("diagram");
+const ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth - 300;
+canvas.height = window.innerHeight;
+
+const logs = document.getElementById("logs");
+
+let gatewayUp = true;
+let deviceCount = 100;
+
+const nodes = [
+  {x:150,y:200,label:"Devices",color:"#3b82f6"},
+  {x:450,y:200,label:"MDM Server",color:"#10b981"},
+  {x:750,y:200,label:"Gateway",color:"#f59e0b"},
+  {x:1050,y:200,label:"Azure",color:"#6366f1"}
+];
+
+let packets = [];
+
+function log(msg){
+  const div = document.createElement("div");
+  div.className="log";
+  div.innerText = new Date().toLocaleTimeString()+" - "+msg;
+  logs.prepend(div);
+}
+
+function drawNode(n){
+  ctx.beginPath();
+  ctx.arc(n.x,n.y,40,0,Math.PI*2);
+  ctx.fillStyle=n.color;
+  ctx.fill();
+
+  ctx.fillStyle="white";
+  ctx.textAlign="center";
+  ctx.fillText(n.label,n.x,n.y+5);
+}
+
+function drawLine(a,b){
+  ctx.beginPath();
+  ctx.moveTo(a.x,a.y);
+  ctx.lineTo(b.x,b.y);
+  ctx.strokeStyle="#64748b";
+  ctx.stroke();
+}
+
+function createPacket(){
+  packets.push({t:0});
+}
+
+setInterval(createPacket,800);
+
+function drawPackets(a,b){
+  packets.forEach(p=>{
+    p.t += 0.01;
+    if(p.t>1) p.t=0;
+
+    const x = a.x + (b.x-a.x)*p.t;
+    const y = a.y + (b.y-a.y)*p.t;
+
+    ctx.beginPath();
+    ctx.arc(x,y,4,0,Math.PI*2);
+    ctx.fillStyle="#38bdf8";
+    ctx.fill();
+  });
+}
+
+function render(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+
+  drawLine(nodes[0],nodes[1]);
+  drawLine(nodes[1],nodes[2]);
+  drawLine(nodes[2],nodes[3]);
+
+  if(gatewayUp){
+    drawPackets(nodes[0],nodes[1]);
+    drawPackets(nodes[1],nodes[2]);
+    drawPackets(nodes[2],nodes[3]);
+  }
+
+  nodes.forEach(drawNode);
+
+  requestAnimationFrame(render);
+}
+render();
+
+// SIMULATION
+setInterval(()=>{
+  if(gatewayUp){
+    deviceCount += Math.floor(Math.random()*5);
+    log("Devices synced: "+deviceCount);
+  } else {
+    log("❌ Gateway Down - Sync Failed");
+  }
+},2000);
+
+function toggleGateway(){
+  gatewayUp = !gatewayUp;
+  log(gatewayUp ? "✅ Gateway Restored" : "❌ Gateway Failure Triggered");
+}
+
+</script>
+
+</body>
+</html>
