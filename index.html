@@ -11,6 +11,7 @@ body {
   margin: 0;
   background: #0f172a;
   color: white;
+  scroll-behavior: smooth;
 }
 
 /* HEADER */
@@ -32,11 +33,15 @@ header h1 {
   font-size: 36px;
 }
 
-header p {
-  margin: 5px 0;
-  color: #94a3b8;
+.typing {
+  color: #38bdf8;
+  font-weight: bold;
+  border-right: 2px solid #38bdf8;
+  white-space: nowrap;
+  overflow: hidden;
 }
 
+/* BUTTON */
 .btn {
   display: inline-block;
   margin-top: 15px;
@@ -46,6 +51,12 @@ header p {
   border-radius: 6px;
   text-decoration: none;
   font-weight: bold;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  background: white;
+  transform: scale(1.05);
 }
 
 /* SECTIONS */
@@ -68,6 +79,19 @@ h2 {
   margin: 15px 0;
   border-radius: 12px;
   box-shadow: 0 0 10px rgba(0,0,0,0.3);
+  transition: all 0.3s ease;
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+.card.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 10px 25px rgba(56,189,248,0.3);
 }
 
 /* LINKS */
@@ -90,9 +114,9 @@ footer {
 
 <!-- HEADER -->
 <header>
-  <img src="https://www.linkedin.com/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base%3BTUgfCkvtTXiIgrtWjyRjNA%3D%3D" alt="Profile Photo">
+  <img src="https://via.placeholder.com/120" alt="Profile Photo">
   <h1>Piyush Raghuvanshi</h1>
-  <p>Product Specialist | UEM | Endpoint Management</p>
+  <p class="typing" id="typing-text"></p>
   <p>Helping enterprises manage devices at scale 🚀</p>
 
   <a href="resume.pdf" download class="btn">Download Resume</a>
@@ -105,8 +129,7 @@ footer {
     <p>
       Product Specialist with experience in Unified Endpoint Management (UEM), 
       enterprise mobility, and large-scale deployments. Skilled in SureMDM, Azure integrations, 
-      and solving real-world enterprise challenges. Passionate about automation, device management, 
-      and delivering scalable solutions.
+      and solving real-world enterprise challenges.
     </p>
   </div>
 </section>
@@ -132,8 +155,7 @@ footer {
     <h3>Product Specialist – 42Gears</h3>
     <p>
       Working on SureMDM deployments, integrations, and enterprise mobility solutions. 
-      Handling customer demos, troubleshooting, and cloud/on-prem deployments. 
-      Experienced in multi-server setups and resolving real-time enterprise issues.
+      Handling customer demos and enterprise deployments.
     </p>
   </div>
 </section>
@@ -144,26 +166,17 @@ footer {
 
   <div class="card">
     <h3>Ubuntu Automation Scripts</h3>
-    <p>
-      Automated WiFi setup, browser restrictions, and system configurations 
-      using shell scripting for enterprise environments.
-    </p>
+    <p>Automated WiFi, browser policies, and system configs using shell scripts.</p>
   </div>
 
   <div class="card">
     <h3>MDM Multi-Server Deployment</h3>
-    <p>
-      Successfully deployed enterprise SureMDM solution using Kubernetes 
-      with optimized networking and performance tuning.
-    </p>
+    <p>Deployed enterprise SureMDM solution using Kubernetes.</p>
   </div>
 
   <div class="card">
     <h3>Azure AD Integration</h3>
-    <p>
-      Integrated device management with Azure AD for seamless user sync 
-      and policy management across endpoints.
-    </p>
+    <p>Integrated Azure AD for seamless user and policy sync.</p>
   </div>
 
 </section>
@@ -185,6 +198,36 @@ footer {
 <footer>
   <p>© 2026 Piyush Raghuvanshi</p>
 </footer>
+
+<!-- JS ANIMATIONS -->
+<script>
+// Typing Effect
+const text = "Product Specialist | UEM | Endpoint Management";
+let i = 0;
+
+function typing() {
+  if (i < text.length) {
+    document.getElementById("typing-text").innerHTML += text.charAt(i);
+    i++;
+    setTimeout(typing, 50);
+  }
+}
+typing();
+
+// Scroll Animation
+const cards = document.querySelectorAll('.card');
+
+window.addEventListener('scroll', () => {
+  const trigger = window.innerHeight * 0.85;
+
+  cards.forEach(card => {
+    const top = card.getBoundingClientRect().top;
+    if (top < trigger) {
+      card.classList.add('show');
+    }
+  });
+});
+</script>
 
 </body>
 </html>
