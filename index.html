@@ -6,82 +6,74 @@
 <title>Piyush Raghuvanshi | Portfolio</title>
 
 <style>
+:root {
+  --bg: #0f172a;
+  --card: #1e293b;
+  --text: white;
+  --accent: #38bdf8;
+}
+
+.light {
+  --bg: #f1f5f9;
+  --card: white;
+  --text: black;
+}
+
+/* GLOBAL */
 body {
   font-family: 'Segoe UI', sans-serif;
   margin: 0;
-  background: #0f172a;
-  color: white;
-  scroll-behavior: smooth;
+  background: var(--bg);
+  color: var(--text);
+  transition: 0.4s;
+  overflow-x: hidden;
+}
+
+/* PARTICLE CANVAS */
+#particles {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
 }
 
 /* HEADER */
 header {
   padding: 60px 20px;
   text-align: center;
-  background: linear-gradient(135deg,#1e293b,#0f172a);
 }
 
+/* KEEP YOUR IMAGE EXACTLY SAME */
 header img {
-  width: 120px;
-  border-radius: 50%;
-  margin-bottom: 15px;
-  border: 3px solid #38bdf8;
+  width:140px;
+  border-radius:50%;
+  border:4px solid #38bdf8;
+  box-shadow:0 0 20px #38bdf8;
 }
 
-header h1 {
-  margin: 10px 0;
-  font-size: 36px;
-}
-
-.typing {
-  color: #38bdf8;
-  font-weight: bold;
-  border-right: 2px solid #38bdf8;
-  white-space: nowrap;
-  overflow: hidden;
-}
-
-/* BUTTON */
-.btn {
-  display: inline-block;
-  margin-top: 15px;
-  padding: 10px 20px;
-  background: #38bdf8;
-  color: black;
-  border-radius: 6px;
-  text-decoration: none;
-  font-weight: bold;
-  transition: 0.3s;
-}
-
-.btn:hover {
-  background: white;
-  transform: scale(1.05);
-}
-
-/* SECTIONS */
-section {
-  padding: 40px 20px;
-  max-width: 900px;
-  margin: auto;
-}
-
-h2 {
-  border-bottom: 2px solid #38bdf8;
-  display: inline-block;
-  margin-bottom: 20px;
+/* TOGGLE */
+.toggle {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  cursor: pointer;
+  background: var(--card);
+  padding: 10px;
+  border-radius: 8px;
 }
 
 /* CARD */
 .card {
-  background: #1e293b;
+  background: var(--card);
   padding: 20px;
-  margin: 15px 0;
+  margin: 15px auto;
   border-radius: 12px;
-  box-shadow: 0 0 10px rgba(0,0,0,0.3);
-  transition: all 0.3s ease;
+  max-width: 900px;
+  transition: 0.3s;
   opacity: 0;
-  transform: translateY(30px);
+  transform: translateY(40px);
 }
 
 .card.show {
@@ -90,13 +82,26 @@ h2 {
 }
 
 .card:hover {
-  transform: translateY(-8px) scale(1.02);
-  box-shadow: 0 10px 25px rgba(56,189,248,0.3);
+  transform: translateY(-8px);
+  box-shadow: 0 10px 25px rgba(56,189,248,0.2);
 }
 
-/* LINKS */
-a {
-  color: #38bdf8;
+/* SECTIONS */
+section {
+  padding: 40px 20px;
+}
+
+h2 {
+  border-bottom: 2px solid var(--accent);
+  display: inline-block;
+}
+
+/* BUTTON */
+.btn {
+  background: var(--accent);
+  color: black;
+  padding: 10px 20px;
+  border-radius: 6px;
   text-decoration: none;
 }
 
@@ -104,129 +109,136 @@ a {
 footer {
   text-align: center;
   padding: 20px;
-  color: #94a3b8;
+  opacity: 0.7;
 }
 </style>
-
 </head>
 
 <body>
 
-<!-- HEADER -->
-<header>
-  <img src="profile.jpg" alt="Profile Photo" style="width:140px; border-radius:50%; border:4px solid #38bdf8; box-shadow:0 0 20px #38bdf8;">
-  <h1>Piyush Raghuvanshi</h1>
-  <p class="typing" id="typing-text"></p>
-  <p>Helping enterprises manage devices at scale 🚀</p>
+<canvas id="particles"></canvas>
 
-  <a href="resume.pdf" download class="btn">Download Resume</a>
+<div class="toggle" onclick="toggleMode()">🌙</div>
+
+<header>
+  <!-- YOUR IMAGE (UNCHANGED) -->
+  <img src="profile.jpg" alt="Profile Photo" style="width:140px; border-radius:50%; border:4px solid #38bdf8; box-shadow:0 0 20px #38bdf8;">
+  
+  <h1>Piyush Raghuvanshi</h1>
+  <p id="typing"></p>
+  <p>Mobile Device Management | UEM Specialist</p>
+
+  <a href="resume.pdf" class="btn">Download Resume</a>
 </header>
 
-<!-- ABOUT -->
 <section>
-  <h2>About Me</h2>
+  <h2>About</h2>
   <div class="card">
-    <p>
-      Product Specialist with experience in Unified Endpoint Management (UEM), 
-      enterprise mobility, and large-scale deployments. Skilled in SureMDM, Azure integrations, 
-      and solving real-world enterprise challenges.
-    </p>
+    Expert in Mobile Device Management (MDM), Unified Endpoint Management, 
+    and enterprise deployments. Focused on scalable, secure, and efficient device management solutions.
   </div>
 </section>
 
-<!-- SKILLS -->
 <section>
   <h2>Skills</h2>
   <div class="card">
-    <ul>
-      <li>SureMDM / UEM / EMM</li>
-      <li>Azure AD / SSO Integration</li>
-      <li>Linux / Shell Scripting</li>
-      <li>Enterprise Deployment</li>
-      <li>Troubleshooting & Support</li>
-    </ul>
+    SureMDM, UEM, Azure AD, Linux, Automation, Enterprise Deployment
   </div>
 </section>
 
-<!-- EXPERIENCE -->
-<section>
-  <h2>Experience</h2>
-  <div class="card">
-    <h3>Product Specialist – 42Gears</h3>
-    <p>
-      Working on SureMDM deployments, integrations, and enterprise mobility solutions. 
-      Handling customer demos and enterprise deployments.
-    </p>
-  </div>
-</section>
-
-<!-- PROJECTS -->
 <section>
   <h2>Projects</h2>
-
-  <div class="card">
-    <h3>Ubuntu Automation Scripts</h3>
-    <p>Automated WiFi, browser policies, and system configs using shell scripts.</p>
-  </div>
-
-  <div class="card">
-    <h3>MDM Multi-Server Deployment</h3>
-    <p>Deployed enterprise SureMDM solution using Kubernetes.</p>
-  </div>
-
-  <div class="card">
-    <h3>Azure AD Integration</h3>
-    <p>Integrated Azure AD for seamless user and policy sync.</p>
-  </div>
-
+  <div id="github-projects"></div>
 </section>
 
-<!-- CONTACT -->
 <section>
   <h2>Contact</h2>
   <div class="card">
-    <p>
-      LinkedIn: 
-      <a href="https://www.linkedin.com/in/piyushraghuvanshi26/" target="_blank">
-        View My Profile
-      </a>
-    </p>
+    <a href="https://www.linkedin.com/in/piyushraghuvanshi26/" target="_blank">LinkedIn Profile</a>
   </div>
 </section>
 
-<!-- FOOTER -->
 <footer>
-  <p>© 2026 Piyush Raghuvanshi</p>
+  © 2026 Piyush Raghuvanshi
 </footer>
 
-<!-- JS ANIMATIONS -->
 <script>
-// Typing Effect
-const text = "Product Specialist | UEM | Endpoint Management";
-let i = 0;
+// 🌙 DARK/LIGHT MODE
+function toggleMode() {
+  document.body.classList.toggle("light");
+}
 
+// ⌨️ TYPING EFFECT
+const text = "Product Specialist | UEM | Device Management";
+let i = 0;
 function typing() {
   if (i < text.length) {
-    document.getElementById("typing-text").innerHTML += text.charAt(i);
+    document.getElementById("typing").innerHTML += text.charAt(i);
     i++;
-    setTimeout(typing, 50);
+    setTimeout(typing, 40);
   }
 }
 typing();
 
-// Scroll Animation
+// 🎬 SCROLL ANIMATION
 const cards = document.querySelectorAll('.card');
-
 window.addEventListener('scroll', () => {
   const trigger = window.innerHeight * 0.85;
-
   cards.forEach(card => {
-    const top = card.getBoundingClientRect().top;
-    if (top < trigger) {
+    if (card.getBoundingClientRect().top < trigger) {
       card.classList.add('show');
     }
   });
 });
+
+// 📊 GITHUB PROJECT LOADER
+fetch("https://api.github.com/users/piyushraghuvanshi26/repos")
+.then(res => res.json())
+.then(data => {
+  let container = document.getElementById("github-projects");
+  data.slice(0,5).forEach(repo => {
+    container.innerHTML += `
+      <div class="card">
+        <h3>${repo.name}</h3>
+        <p>${repo.description || "No description available"}</p>
+        <a href="${repo.html_url}" target="_blank">View Project</a>
+      </div>
+    `;
+  });
+});
+
+// 🌌 PARTICLE BACKGROUND
+const canvas = document.getElementById("particles");
+const ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let particles = [];
+for (let i = 0; i < 60; i++) {
+  particles.push({
+    x: Math.random()*canvas.width,
+    y: Math.random()*canvas.height,
+    r: Math.random()*2,
+    dx: Math.random()*0.5,
+    dy: Math.random()*0.5
+  });
+}
+
+function animate() {
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  particles.forEach(p => {
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fillStyle="#38bdf8";
+    ctx.fill();
+    p.x += p.dx;
+    p.y += p.dy;
+    if(p.x>canvas.width) p.x=0;
+    if(p.y>canvas.height) p.y=0;
+  });
+  requestAnimationFrame(animate);
+}
+animate();
 </script>
 
 </body>
