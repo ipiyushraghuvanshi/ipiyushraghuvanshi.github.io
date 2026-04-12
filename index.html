@@ -42,15 +42,24 @@ nav a {
   height: 100vh;
   display: flex;
   align-items: center;
+  justify-content: space-between;
   padding: 0 60px;
 }
 
 .hero h1 {
-  font-size: 50px;
+  font-size: 48px;
 }
 
 .hero span {
   color: #38bdf8;
+}
+
+.profile-img {
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #38bdf8;
 }
 
 /* BUTTON */
@@ -119,6 +128,7 @@ footer {
   <div>
     <a href="#about">About</a>
     <a href="#work">Work</a>
+    <a href="#opensource">Open Source</a>
     <a href="#projects">Projects</a>
     <a href="#contact">Contact</a>
   </div>
@@ -127,10 +137,13 @@ footer {
 <!-- HERO -->
 <div class="hero">
   <div>
-    <h1>I build <span>enterprise device solutions</span></h1>
-    <p>Product Specialist | UEM | MDM | Automation</p>
+    <h1>I build <span>enterprise mobility solutions</span></h1>
+    <p>Senior Product Specialist | UEM | MDM | SaaS | Automation</p>
     <a href="#contact" class="btn">Contact Me</a>
   </div>
+
+  <!-- PROFILE IMAGE -->
+  <img src="profile.jpg" alt="Profile" class="profile-img">
 </div>
 
 <!-- ABOUT -->
@@ -138,7 +151,7 @@ footer {
   <h2>About</h2>
 
   <div class="card">
-    Product Specialist with expertise in MDM, UEM, and automation-driven deployments across global enterprises.
+    I help enterprises simplify, secure, and scale endpoint ecosystems. With 3+ years at 42Gears, I specialize in Unified Endpoint Management (UEM), SaaS & On-Prem deployments, large-scale migrations, and automation-driven solutions across global markets including India, UAE, APAC, and ANZ.
   </div>
 
   <div class="metrics">
@@ -148,55 +161,68 @@ footer {
     </div>
 
     <div>
-      <h2 class="count" data-target="40">0</h2>
-      <p>% Deployment Faster</p>
+      <h2 class="count" data-target="7">0</h2>
+      <p>Countries Delivered</p>
     </div>
 
     <div>
-      <h2 class="count" data-target="5">0</h2>
-      <p>Countries Worked</p>
+      <h2 class="count" data-target="40">0</h2>
+      <p>% Faster Deployments</p>
     </div>
   </div>
 </section>
 
 <!-- WORK -->
 <section id="work">
-  <h2>Case Studies</h2>
+  <h2>Experience</h2>
 
   <div class="card">
-    <h3>Enterprise Deployment</h3>
-    <p><strong>Problem:</strong> Scaling device management</p>
-    <p><strong>Solution:</strong> Multi-server architecture</p>
-    <p><strong>Impact:</strong> 1000+ devices deployed</p>
+    <h3>Senior Product Specialist - 42Gears</h3>
+    <p>Driving enterprise mobility solutions across global customers.</p>
+    <p><strong>Focus:</strong> UEM, SaaS, Android Enterprise, APIs</p>
   </div>
 
   <div class="card">
-    <h3>Automation</h3>
-    <p><strong>Problem:</strong> Manual configuration</p>
-    <p><strong>Solution:</strong> Shell scripting</p>
-    <p><strong>Impact:</strong> 40% faster deployment</p>
+    <h3>Product Specialist</h3>
+    <p>Handled large-scale deployments, migrations, and customer onboarding.</p>
   </div>
 
 </section>
 
-<!-- PROJECTS -->
-<section>
-  <h2>Live Demo</h2>
-  <div class="card">
-    <p>
-      Interactive simulation of enterprise MDM architecture with live device sync,
-      gateway failure scenarios, and real-time logs.
-    </p>
+<!-- OPEN SOURCE -->
+<section id="opensource">
+  <h2>Open Source & Community</h2>
 
-    <a href="mdm-simulation.html" class="btn">🚀 Launch Live MDM Demo</a>
+  <div class="card">
+    <h3>MDM Automation Scripts</h3>
+    <p>Built and shared automation scripts for Linux, Android, and Windows device management.</p>
   </div>
+
+  <div class="card">
+    <h3>Enterprise Mobility Contributions</h3>
+    <p>Actively contribute solutions, scripts, and deployment strategies for MDM/UEM challenges across community forums and GitHub.</p>
+  </div>
+
+  <div class="card">
+    <h3>Focus Areas</h3>
+    <p>Android Enterprise • Zero-touch • Linux Hardening • Browser Control • Device Lockdown</p>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <h2>GitHub Projects</h2>
+  <div class="grid" id="repos"></div>
 </section>
 
 <!-- CONTACT -->
 <section id="contact">
   <h2>Contact</h2>
+
   <div class="card">
-    <p>Email / LinkedIn</p>
+    <p>Email: ipiyushraghuvanshi@gmail.com</p>
+    <p>Phone: +91-7987777807</p>
+
     <a href="https://www.linkedin.com/in/piyushraghuvanshi26/" class="btn">LinkedIn</a>
   </div>
 </section>
@@ -225,6 +251,7 @@ counters.forEach(counter => {
     let target = +counter.getAttribute('data-target');
     let count = +counter.innerText;
     let inc = target / 50;
+
     if(count < target){
       counter.innerText = Math.ceil(count + inc);
       setTimeout(update,30);
