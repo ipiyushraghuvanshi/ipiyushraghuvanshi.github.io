@@ -14,11 +14,12 @@
 }
 
 .light {
-  --bg: #f1f5f9;
-  --card: white;
-  --text: black;
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --text: #0f172a;
 }
 
+/* GLOBAL */
 body {
   font-family: 'Segoe UI', sans-serif;
   margin: 0;
@@ -38,7 +39,16 @@ body {
 /* HEADER */
 header {
   text-align: center;
-  padding: 60px 20px;
+  padding: 70px 20px 40px;
+}
+
+header h1 {
+  font-size: 36px;
+  margin: 10px 0;
+}
+
+header p {
+  color: #94a3b8;
 }
 
 /* KEEP IMAGE SAME */
@@ -56,28 +66,29 @@ header img {
   right: 20px;
   cursor: pointer;
   background: var(--card);
-  padding: 10px;
-  border-radius: 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
 }
 
 /* SECTIONS */
 section {
-  padding: 40px 20px;
-  max-width: 900px;
+  padding: 50px 20px;
+  max-width: 950px;
   margin: auto;
 }
 
 h2 {
   border-bottom: 2px solid var(--accent);
   display: inline-block;
+  margin-bottom: 25px;
 }
 
 /* CARD */
 .card {
   background: var(--card);
-  padding: 20px;
+  padding: 22px;
   margin: 15px 0;
-  border-radius: 12px;
+  border-radius: 14px;
   opacity: 0;
   transform: translateY(40px);
   transition: 0.4s;
@@ -89,31 +100,30 @@ h2 {
 }
 
 .card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 10px 25px rgba(56,189,248,0.3);
+  transform: translateY(-6px);
+  box-shadow: 0 12px 25px rgba(56,189,248,0.25);
 }
 
-/* SKILL BAR */
-.skill { margin: 10px 0; }
+/* SKILLS */
+.skill { margin: 12px 0; }
 .bar {
   height: 8px;
   background: #334155;
-  border-radius: 5px;
+  border-radius: 6px;
 }
 .progress {
   height: 8px;
   background: var(--accent);
-  border-radius: 5px;
+  border-radius: 6px;
   width: 0;
   transition: 1s;
 }
 
-/* TIMELINE */
-.timeline {
-  border-left: 2px solid var(--accent);
-  padding-left: 20px;
+/* FLAGS */
+.flags {
+  font-size: 24px;
+  margin-top: 10px;
 }
-.timeline-item { margin-bottom: 20px; }
 
 /* BUTTON */
 .btn {
@@ -122,6 +132,8 @@ h2 {
   padding: 10px 20px;
   border-radius: 6px;
   text-decoration: none;
+  display: inline-block;
+  margin-top: 10px;
 }
 
 /* FOOTER */
@@ -136,7 +148,6 @@ footer {
 <body>
 
 <canvas id="particles"></canvas>
-
 <div class="toggle" onclick="toggleMode()">🌙</div>
 
 <header>
@@ -152,7 +163,7 @@ footer {
 <section>
   <h2>About</h2>
   <div class="card">
-    Product Specialist with expertise in Mobile Device Management (MDM), Unified Endpoint Management (UEM), and enterprise deployments.
+    Product Specialist specializing in Mobile Device Management (MDM) and Unified Endpoint Management (UEM), with experience in global enterprise deployments and automation-driven solutions.
   </div>
 </section>
 
@@ -161,42 +172,46 @@ footer {
   <div class="card">
     <div class="skill">SureMDM<div class="bar"><div class="progress" data-width="90%"></div></div></div>
     <div class="skill">Azure AD<div class="bar"><div class="progress" data-width="85%"></div></div></div>
-    <div class="skill">Linux / Scripting<div class="bar"><div class="progress" data-width="80%"></div></div></div>
+    <div class="skill">Linux / Automation<div class="bar"><div class="progress" data-width="80%"></div></div></div>
   </div>
 </section>
 
 <section>
   <h2>Experience</h2>
-  <div class="card timeline">
-    <div class="timeline-item">
-      <h3>Product Specialist – 42Gears</h3>
-      <p>Handled enterprise MDM deployments, integrations, and troubleshooting.</p>
+
+  <div class="card">
+    <h3>Product Specialist – 42Gears</h3>
+    <p><strong>Promotion:</strong> Promoted based on performance and technical expertise</p>
+    <p>
+      Led enterprise MDM deployments, integrations, and customer solutions across global environments.
+    </p>
+
+    <div class="flags">
+      🌍 🇹🇭 🇲🇾 🇸🇬 🇦🇪 🇦🇺 🇳🇿
     </div>
+
+    <p>
+      Worked with international clients across Thailand, Malaysia, Singapore, Dubai, and ANZ region.
+    </p>
   </div>
+
 </section>
 
 <section>
   <h2>Case Studies</h2>
 
   <div class="card">
-    <h3>Enterprise MDM Multi-Server Deployment</h3>
-    <p><strong>Problem:</strong> Need scalable deployment.</p>
-    <p><strong>Solution:</strong> Multi-server architecture.</p>
-    <p><strong>Impact:</strong> Improved performance.</p>
+    <h3>Enterprise MDM Deployment</h3>
+    <p><strong>Problem:</strong> Need scalable deployment</p>
+    <p><strong>Solution:</strong> Multi-server architecture</p>
+    <p><strong>Impact:</strong> Improved performance</p>
   </div>
 
   <div class="card">
-    <h3>Ubuntu Device Automation</h3>
-    <p><strong>Problem:</strong> Manual configuration.</p>
-    <p><strong>Solution:</strong> Shell scripts automation.</p>
-    <p><strong>Impact:</strong> Faster deployment.</p>
-  </div>
-
-  <div class="card">
-    <h3>Azure AD Integration</h3>
-    <p><strong>Problem:</strong> No centralized identity.</p>
-    <p><strong>Solution:</strong> Azure AD integration.</p>
-    <p><strong>Impact:</strong> Better security.</p>
+    <h3>Device Automation</h3>
+    <p><strong>Problem:</strong> Manual setup</p>
+    <p><strong>Solution:</strong> Shell scripting</p>
+    <p><strong>Impact:</strong> Faster provisioning</p>
   </div>
 
 </section>
@@ -206,37 +221,32 @@ footer {
   <div id="github-projects"></div>
 </section>
 
-<!-- RESUME SECTION -->
 <section>
   <h2>Resume</h2>
 
   <div class="card">
-    <h3>Professional Summary</h3>
-    <p>
-      Product Specialist with hands-on experience in UEM, MDM, and enterprise deployments. Skilled in SureMDM, Azure AD, and automation.
-    </p>
+    <h3>Summary</h3>
+    <p>Experienced in UEM, MDM, Azure AD, automation, and enterprise deployments.</p>
   </div>
 
   <div class="card">
-    <h3>Core Skills</h3>
+    <h3>Experience Highlights</h3>
     <ul>
-      <li>UEM / MDM</li>
-      <li>Azure AD</li>
-      <li>Linux</li>
-      <li>Shell Scripting</li>
-      <li>Kubernetes</li>
+      <li>Promoted based on performance</li>
+      <li>Handled global deployments</li>
+      <li>Automated device management</li>
+      <li>Integrated Azure AD</li>
     </ul>
   </div>
 
+</section>
+
+<section>
+  <h2>Education</h2>
   <div class="card">
-    <h3>Experience</h3>
-    <ul>
-      <li>Deployed SureMDM solutions</li>
-      <li>Built multi-server architecture</li>
-      <li>Automated device setup</li>
-    </ul>
+    <h3>B.Tech</h3>
+    <p>[Your University Name]</p>
   </div>
-
 </section>
 
 <section>
@@ -275,6 +285,7 @@ window.addEventListener('scroll', () => {
       card.classList.add('show');
     }
   });
+
   document.querySelectorAll('.progress').forEach(bar=>{
     bar.style.width = bar.dataset.width;
   });
@@ -303,7 +314,7 @@ canvas.width = window.innerWidth;
 canvas.height = window.innerHeight;
 
 let particles=[];
-for(let i=0;i<50;i++){
+for(let i=0;i<40;i++){
   particles.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:Math.random()*2});
 }
 
