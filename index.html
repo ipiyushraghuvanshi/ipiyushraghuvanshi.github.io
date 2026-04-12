@@ -3,94 +3,79 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Piyush Raghuvanshi | Portfolio</title>
+<title>Piyush Raghuvanshi</title>
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
 
 <style>
-:root {
-  --bg: #0f172a;
-  --card: #1e293b;
-  --text: white;
-  --accent: #38bdf8;
-}
 
-.light {
-  --bg: #f8fafc;
-  --card: #ffffff;
-  --text: #0f172a;
-}
-
+/* GLOBAL */
 body {
-  font-family: 'Segoe UI', sans-serif;
   margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  transition: 0.4s;
+  font-family: 'Segoe UI', sans-serif;
+  background: #0f172a;
+  color: white;
+  scroll-behavior: smooth;
 }
 
-/* PARTICLES */
-#particles {
+/* NAVBAR */
+nav {
   position: fixed;
   width: 100%;
-  height: 100%;
-  z-index: -1;
+  top: 0;
+  background: rgba(15,23,42,0.7);
+  backdrop-filter: blur(10px);
+  padding: 15px 40px;
+  display: flex;
+  justify-content: space-between;
+  z-index: 1000;
 }
 
-/* HEADER */
-header {
-  text-align: center;
-  padding: 70px 20px 40px;
+nav a {
+  color: white;
+  margin-left: 20px;
+  text-decoration: none;
 }
 
-header h1 {
-  font-size: 36px;
-  margin: 10px 0;
+/* HERO */
+.hero {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 0 60px;
 }
 
-header p {
-  color: #94a3b8;
+.hero h1 {
+  font-size: 50px;
 }
 
-/* KEEP IMAGE SAME */
-header img {
-  width:140px;
-  border-radius:50%;
-  border:4px solid #38bdf8;
-  box-shadow:0 0 20px #38bdf8;
+.hero span {
+  color: #38bdf8;
 }
 
-/* TOGGLE */
-.toggle {
-  position: fixed;
-  top: 20px;
-  right: 20px;
-  cursor: pointer;
-  background: var(--card);
-  padding: 10px 12px;
-  border-radius: 10px;
+/* BUTTON */
+.btn {
+  background: #38bdf8;
+  padding: 12px 22px;
+  border-radius: 6px;
+  color: black;
+  text-decoration: none;
 }
 
-/* SECTIONS */
+/* SECTION */
 section {
-  padding: 50px 20px;
-  max-width: 950px;
-  margin: auto;
-}
-
-h2 {
-  border-bottom: 2px solid var(--accent);
-  display: inline-block;
-  margin-bottom: 25px;
+  padding: 80px 60px;
 }
 
 /* CARD */
 .card {
-  background: var(--card);
-  padding: 22px;
-  margin: 15px 0;
-  border-radius: 14px;
+  background: #1e293b;
+  padding: 20px;
+  border-radius: 12px;
+  margin-top: 20px;
   opacity: 0;
   transform: translateY(40px);
-  transition: 0.4s;
+  transition: 0.5s;
 }
 
 .card.show {
@@ -98,168 +83,114 @@ h2 {
   transform: translateY(0);
 }
 
-.card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 12px 25px rgba(56,189,248,0.25);
+/* METRICS */
+.metrics {
+  display: flex;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+.metric h2 {
+  font-size: 40px;
+  color: #38bdf8;
 }
 
-/* SKILLS */
-.skill { margin: 12px 0; }
-.bar {
-  height: 8px;
-  background: #334155;
-  border-radius: 6px;
-}
-.progress {
-  height: 8px;
-  background: var(--accent);
-  border-radius: 6px;
-  width: 0;
-  transition: 1s;
-}
-
-/* FLAGS */
-.flags {
-  font-size: 24px;
-  margin-top: 10px;
-}
-
-/* BUTTON */
-.btn {
-  background: var(--accent);
-  color: black;
-  padding: 10px 20px;
-  border-radius: 6px;
-  text-decoration: none;
-  display: inline-block;
-  margin-top: 10px;
+/* GRID */
+.grid {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
 }
 
 /* FOOTER */
 footer {
   text-align: center;
   padding: 20px;
-  opacity: 0.7;
+  opacity: 0.6;
 }
+
 </style>
 </head>
 
 <body>
 
-<canvas id="particles"></canvas>
-<div class="toggle" onclick="toggleMode()">🌙</div>
+<!-- NAV -->
+<nav>
+  <div>Piyush</div>
+  <div>
+    <a href="#about">About</a>
+    <a href="#work">Work</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
 
-<header>
-  <!-- DO NOT CHANGE -->
-  <img src="profile.jpg" alt="Profile Photo" style="width:140px; border-radius:50%; border:4px solid #38bdf8; box-shadow:0 0 20px #38bdf8;">
-  
-  <h1>Piyush Raghuvanshi</h1>
-  <p id="typing"></p>
-  <p>Mobile Device Management | UEM Specialist</p>
-  <a href="resume.pdf" class="btn">Download Resume</a>
-</header>
+<!-- HERO -->
+<div class="hero">
+  <div>
+    <h1>I build <span>enterprise device solutions</span></h1>
+    <p>Product Specialist | UEM | MDM | Automation</p>
+    <a href="#contact" class="btn">Contact Me</a>
+  </div>
+</div>
 
-<section>
+<!-- ABOUT -->
+<section id="about">
   <h2>About</h2>
+
   <div class="card">
-    Product Specialist specializing in Mobile Device Management (MDM) and Unified Endpoint Management (UEM), with strong experience in global enterprise deployments and automation-driven solutions.
+    Product Specialist with expertise in MDM, UEM, and automation-driven deployments across global enterprises.
   </div>
-</section>
 
-<section>
-  <h2>Skills</h2>
-  <div class="card">
-    <div class="skill">SureMDM<div class="bar"><div class="progress" data-width="90%"></div></div></div>
-    <div class="skill">Azure AD<div class="bar"><div class="progress" data-width="85%"></div></div></div>
-    <div class="skill">Linux / Automation<div class="bar"><div class="progress" data-width="80%"></div></div></div>
-  </div>
-</section>
+  <div class="metrics">
+    <div>
+      <h2 class="count" data-target="1000">0</h2>
+      <p>Devices Managed</p>
+    </div>
 
-<section>
-  <h2>Experience</h2>
+    <div>
+      <h2 class="count" data-target="40">0</h2>
+      <p>% Deployment Faster</p>
+    </div>
 
-  <div class="card">
-    <h3>Product Specialist – 42Gears</h3>
-    <p><strong>Promotion:</strong> Promoted based on performance and technical expertise</p>
-
-    <ul>
-      <li>Managed and supported deployments across <strong>1000+ devices</strong></li>
-      <li>Worked with clients across <strong>5+ countries</strong> and ANZ region</li>
-      <li>Reduced deployment time by <strong>40%</strong> using automation</li>
-      <li>Improved troubleshooting efficiency by <strong>30%</strong></li>
-    </ul>
-
-    <div class="flags">
-      🌍 🇹🇭 🇲🇾 🇸🇬 🇦🇪 🇦🇺 🇳🇿
+    <div>
+      <h2 class="count" data-target="5">0</h2>
+      <p>Countries Worked</p>
     </div>
   </div>
-
 </section>
 
-<section>
+<!-- WORK -->
+<section id="work">
   <h2>Case Studies</h2>
 
   <div class="card">
-    <h3>Enterprise MDM Deployment</h3>
-    <p><strong>Problem:</strong> Need scalable deployment</p>
+    <h3>Enterprise Deployment</h3>
+    <p><strong>Problem:</strong> Scaling device management</p>
     <p><strong>Solution:</strong> Multi-server architecture</p>
-    <p><strong>Impact:</strong> Supported <strong>1000+ devices</strong></p>
+    <p><strong>Impact:</strong> 1000+ devices deployed</p>
   </div>
 
   <div class="card">
-    <h3>Device Automation</h3>
-    <p><strong>Problem:</strong> Manual setup</p>
+    <h3>Automation</h3>
+    <p><strong>Problem:</strong> Manual configuration</p>
     <p><strong>Solution:</strong> Shell scripting</p>
-    <p><strong>Impact:</strong> Reduced deployment time by <strong>40%</strong></p>
-  </div>
-
-  <div class="card">
-    <h3>Azure AD Integration</h3>
-    <p><strong>Problem:</strong> No centralized identity</p>
-    <p><strong>Solution:</strong> Azure AD integration</p>
-    <p><strong>Impact:</strong> Improved enterprise security</p>
+    <p><strong>Impact:</strong> 40% faster deployment</p>
   </div>
 
 </section>
 
-<section>
+<!-- PROJECTS -->
+<section id="projects">
   <h2>GitHub Projects</h2>
-  <div id="github-projects"></div>
+  <div id="repos" class="grid"></div>
 </section>
 
-<section>
-  <h2>Resume</h2>
-
-  <div class="card">
-    <h3>Summary</h3>
-    <p>Experienced in UEM, MDM, Azure AD, automation, and enterprise deployments.</p>
-  </div>
-
-  <div class="card">
-    <h3>Highlights</h3>
-    <ul>
-      <li>Promoted based on performance</li>
-      <li>Managed 1000+ devices</li>
-      <li>Worked across 5+ countries</li>
-      <li>Reduced deployment time by 40%</li>
-      <li>Improved troubleshooting efficiency by 30%</li>
-    </ul>
-  </div>
-
-</section>
-
-<section>
-  <h2>Education</h2>
-  <div class="card">
-    <h3>B.Tech</h3>
-    <p>Rajiv Gandhi Prodyogiki Vishwavidyalaya, Bhopal, Madhya Pradesh, India</p>
-  </div>
-</section>
-
-<section>
+<!-- CONTACT -->
+<section id="contact">
   <h2>Contact</h2>
   <div class="card">
-    <a href="https://www.linkedin.com/in/piyushraghuvanshi26/" target="_blank">LinkedIn Profile</a>
+    <p>Email / LinkedIn</p>
+    <a href="https://www.linkedin.com/in/piyushraghuvanshi26/" class="btn">LinkedIn</a>
   </div>
 </section>
 
@@ -268,22 +199,8 @@ footer {
 </footer>
 
 <script>
-// DARK MODE
-function toggleMode() {
-  document.body.classList.toggle("light");
-}
 
-// TYPING
-const text = "Product Specialist | UEM | Device Management";
-let i = 0;
-(function typing(){
-  if(i < text.length){
-    document.getElementById("typing").innerHTML += text[i++];
-    setTimeout(typing,40);
-  }
-})();
-
-// SCROLL
+/* SCROLL ANIMATION */
 const cards = document.querySelectorAll('.card');
 window.addEventListener('scroll', () => {
   const trigger = window.innerHeight * 0.85;
@@ -292,50 +209,41 @@ window.addEventListener('scroll', () => {
       card.classList.add('show');
     }
   });
-
-  document.querySelectorAll('.progress').forEach(bar=>{
-    bar.style.width = bar.dataset.width;
-  });
 });
 
-// GITHUB
+/* COUNTER */
+const counters = document.querySelectorAll('.count');
+counters.forEach(counter => {
+  let update = () => {
+    let target = +counter.getAttribute('data-target');
+    let count = +counter.innerText;
+    let inc = target / 50;
+    if(count < target){
+      counter.innerText = Math.ceil(count + inc);
+      setTimeout(update,30);
+    } else {
+      counter.innerText = target;
+    }
+  };
+  update();
+});
+
+/* GITHUB API */
 fetch("https://api.github.com/users/piyushraghuvanshi26/repos")
 .then(res => res.json())
 .then(data => {
-  let container = document.getElementById("github-projects");
-  data.slice(0,5).forEach(repo => {
+  let container = document.getElementById("repos");
+  data.slice(0,6).forEach(repo => {
     container.innerHTML += `
       <div class="card">
         <h3>${repo.name}</h3>
         <p>${repo.description || "No description"}</p>
-        <a href="${repo.html_url}" target="_blank">View Project</a>
+        <a href="${repo.html_url}" target="_blank">View</a>
       </div>
     `;
   });
 });
 
-// PARTICLES
-const canvas = document.getElementById("particles");
-const ctx = canvas.getContext("2d");
-canvas.width = window.innerWidth;
-canvas.height = window.innerHeight;
-
-let particles=[];
-for(let i=0;i<40;i++){
-  particles.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:Math.random()*2});
-}
-
-function animate(){
-  ctx.clearRect(0,0,canvas.width,canvas.height);
-  particles.forEach(p=>{
-    ctx.beginPath();
-    ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
-    ctx.fillStyle="#38bdf8";
-    ctx.fill();
-  });
-  requestAnimationFrame(animate);
-}
-animate();
 </script>
 
 </body>
